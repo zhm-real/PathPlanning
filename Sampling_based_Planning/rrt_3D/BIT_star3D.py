@@ -176,9 +176,9 @@ class BIT_star:
 
     def SampleUnitBall(self, n):
         # uniform sampling in spherical coordinate system in 3D
-        # sample radius
-        r = np.random.uniform(0.0, 1.0, size = n)
-        theta = np.random.uniform(0, np.pi, size = n)
+        # cube root and arccos, because the volume element is r^2 * sin(theta)
+        r = np.cbrt(np.random.uniform(0.0, 1.0, size = n))
+        theta = np.arccos(np.random.uniform(-1.0, 1.0, size = n))
         phi = np.random.uniform(0, 2 * np.pi, size = n)
         x = r * np.sin(theta) * np.cos(phi)
         y = r * np.sin(theta) * np.sin(phi)

@@ -150,9 +150,9 @@ class IRRT:
 
     def SampleUnitBall(self):
         # uniform sampling in spherical coordinate system in 3D
-        # sample radius
-        r = np.random.uniform(0.0, 1.0)
-        theta = np.random.uniform(0, np.pi)
+        # cube root and arccos, because the volume element is r^2 * sin(theta)
+        r = np.cbrt(np.random.uniform(0.0, 1.0))
+        theta = np.arccos(np.random.uniform(-1.0, 1.0))
         phi = np.random.uniform(0, 2 * np.pi)
         x = r * np.sin(theta) * np.cos(phi)
         y = r * np.sin(theta) * np.sin(phi)
